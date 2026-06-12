@@ -1,0 +1,58 @@
+---
+import { siteConfig } from '../config';
+---
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal">
+  <!-- Background overlay with gradient -->
+  <div class="absolute inset-0 bg-gradient-to-br from-charcoal via-ebony to-slate-900">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(201,169,110,0.08)_0%,_transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(201,169,110,0.05)_0%,_transparent_60%)]"></div>
+  </div>
+
+  <!-- Decorative lines -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-luxury-gold/30 to-transparent"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto">
+      <!-- Tagline -->
+      <div class="mb-6">
+        <span class="inline-block font-aldrich text-xs tracking-[0.3em] uppercase text-luxury-gold/80 border border-luxury-gold/20 px-6 py-2 rounded-full">
+          {siteConfig.tagline}
+        </span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="font-aldrich text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[0.08em] text-white mb-8 leading-tight">
+        {siteConfig.name}
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl md:text-2xl text-slate-300/80 mb-12 max-w-2xl mx-auto leading-relaxed font-light tracking-wide">
+        Where compassion meets excellence in healthcare. Your trusted partner in wellness and medical care.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a
+          href="#about"
+          class="group inline-flex items-center gap-2 bg-luxury-gold hover:bg-luxury-gold-light text-charcoal font-aldrich text-sm tracking-[0.15em] uppercase px-8 py-4 transition-all duration-500 ease-out hover:shadow-[0_0_30px_-5px_rgba(201,169,110,0.4)]"
+        >
+          Learn More
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a
+          href="#contact"
+          class="group inline-flex items-center gap-2 border border-slate-400/30 hover:border-luxury-gold/50 text-slate-300 hover:text-luxury-gold font-aldrich text-sm tracking-[0.15em] uppercase px-8 py-4 transition-all duration-500 ease-out"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom gradient fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-cream to-transparent"></div>
+</section>

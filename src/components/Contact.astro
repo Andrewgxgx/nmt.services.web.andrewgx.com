@@ -1,0 +1,178 @@
+---
+import { siteConfig } from '../config';
+---
+
+<section id="contact" class="relative py-section lg:py-section-lg bg-charcoal">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 bg-gradient-to-br from-charcoal via-ebony to-slate-900">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.05)_0%,_transparent_70%)]"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-16 lg:mb-20">
+      <span class="font-aldrich text-xs tracking-[0.3em] uppercase text-luxury-gold mb-4 block">
+        Get In Touch
+      </span>
+      <h2 class="font-aldrich text-3xl md:text-4xl lg:text-5xl tracking-[0.05em] text-white">
+        Contact <span class="text-luxury-gold">Us</span>
+      </h2>
+      <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-base lg:text-lg tracking-wide leading-relaxed">
+        We'd love to hear from you. Reach out to us for appointments, inquiries, or any assistance.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+      <!-- Left: Contact Information -->
+      <div class="space-y-10">
+        <!-- Contact Details -->
+        <div class="space-y-8">
+          <!-- Email -->
+          <div class="flex items-start gap-5 group">
+            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center border border-luxury-gold/20 group-hover:border-luxury-gold/50 transition-colors duration-300">
+              <svg class="w-5 h-5 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-slate-500 mb-1 block">Email</span>
+              <a href={`mailto:${siteConfig.contact.email}`} class="text-white hover:text-luxury-gold transition-colors duration-300 tracking-wide">
+                {siteConfig.contact.email}
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex items-start gap-5 group">
+            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center border border-luxury-gold/20 group-hover:border-luxury-gold/50 transition-colors duration-300">
+              <svg class="w-5 h-5 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-slate-500 mb-1 block">Phone</span>
+              <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`} class="text-white hover:text-luxury-gold transition-colors duration-300 tracking-wide">
+                {siteConfig.contact.phone}
+              </a>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="flex items-start gap-5 group">
+            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center border border-luxury-gold/20 group-hover:border-luxury-gold/50 transition-colors duration-300">
+              <svg class="w-5 h-5 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-slate-500 mb-1 block">Address</span>
+              <span class="text-white tracking-wide block leading-relaxed">
+                {siteConfig.contact.address}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative separator -->
+        <div class="w-16 h-px bg-luxury-gold/30"></div>
+
+        <!-- Operating Hours -->
+        <div>
+          <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-luxury-gold mb-3 block">Operating Hours</span>
+          <div class="space-y-2 text-slate-400 text-sm tracking-wide">
+            <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+            <p>Saturday: 9:00 AM - 4:00 PM</p>
+            <p>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 lg:p-10">
+        <div id="contact-form-container">
+          <form id="contact-form" class="space-y-6">
+            <div>
+              <label for="email-input" class="font-aldrich text-xs tracking-[0.15em] uppercase text-slate-400 mb-2 block">
+                Email <span class="text-luxury-gold">*</span>
+              </label>
+              <input
+                type="email"
+                id="email-input"
+                name="email"
+                required
+                placeholder="your@email.com"
+                class="w-full bg-transparent border border-white/10 px-4 py-3.5 text-white placeholder-slate-500 focus:border-luxury-gold focus:outline-none transition-colors duration-300 text-sm tracking-wide"
+              />
+            </div>
+
+            <div>
+              <label for="subject-input" class="font-aldrich text-xs tracking-[0.15em] uppercase text-slate-400 mb-2 block">
+                Subject <span class="text-luxury-gold">*</span>
+              </label>
+              <input
+                type="text"
+                id="subject-input"
+                name="subject"
+                required
+                placeholder="How can we help you?"
+                class="w-full bg-transparent border border-white/10 px-4 py-3.5 text-white placeholder-slate-500 focus:border-luxury-gold focus:outline-none transition-colors duration-300 text-sm tracking-wide"
+              />
+            </div>
+
+            <div>
+              <label for="message-input" class="font-aldrich text-xs tracking-[0.15em] uppercase text-slate-400 mb-2 block">
+                Message <span class="text-luxury-gold">*</span>
+              </label>
+              <textarea
+                id="message-input"
+                name="message"
+                required
+                rows="5"
+                placeholder="Tell us more about your inquiry..."
+                class="w-full bg-transparent border border-white/10 px-4 py-3.5 text-white placeholder-slate-500 focus:border-luxury-gold focus:outline-none transition-colors duration-300 text-sm tracking-wide resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full bg-luxury-gold hover:bg-luxury-gold-light text-charcoal font-aldrich text-xs tracking-[0.2em] uppercase px-8 py-4 transition-all duration-500 ease-out cursor-pointer"
+            >
+              Send Message
+            </button>
+          </form>
+
+          <!-- Response Message (hidden by default) -->
+          <div id="form-response" class="hidden mt-6 p-4 border border-luxury-gold/30 bg-luxury-gold/5">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-luxury-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <div>
+                <span class="font-aldrich text-xs tracking-[0.15em] uppercase text-luxury-gold block mb-1">
+                  Thank You
+                </span>
+                <p class="text-slate-300 text-sm tracking-wide">
+                  This is a showcase demonstration. Your message has been acknowledged — in production, this form would connect to our communication system. Please contact us directly via phone or email for immediate assistance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const response = document.getElementById('form-response');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    response?.classList.remove('hidden');
+    // Scroll to response message
+    response?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>

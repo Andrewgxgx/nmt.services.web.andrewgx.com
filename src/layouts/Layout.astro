@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  schema?: string;
+  newsSchema?: string;
+}
+
+const { title, description, canonical, ogImage, ogType, schema, newsSchema } = Astro.props;
+const fullTitle = `${title} | ${siteConfig.name}`;
+const ogImageUrl = ogImage || `${siteConfig.baseUrl}/logo.png`;
+const canonicalUrl = canonical || `${siteConfig.baseUrl}/`;
+const articleSchema = newsSchema || '';
+const websiteSchema = schema || '';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': `${siteConfig.baseUrl}/#organization`,
+  name: siteConfig.name,
+  url: siteConfig.baseUrl,
+  logo: `${siteConfig.baseUrl}/logo.png`,
+  description: siteConfig.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.contact.address,
+    addressCountry: 'MM',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: siteConfig.contact.phone,
+    contactType: 'customer service',
+    email: siteConfig.contact.email,
+  },
+  sameAs: ['https://facebook.com/naingmyitthar'],
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="clinic, healthcare, medical, Naing Myitt Thar, Yangon, Myanmar" />
+    <meta name="author" content={siteConfig.name} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1e293b" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicon & Apple Touch Icon -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Google Fonts: Aldrich -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType || 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <title>{fullTitle}</title>
+
+    <!-- JSON-LD Structured Data: Organization -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)}></script>
+
+    <!-- JSON-LD Structured Data: Additional schema if provided -->
+    {articleSchema && (
+      <script type="application/ld+json" set:html={articleSchema}></script>
+    )}
+  </head>
+  <body class="min-h-screen bg-cream text-slate-800 antialiased">
+    <slot />
+  </body>
+</html>

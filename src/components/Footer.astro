@@ -1,0 +1,132 @@
+---
+import { siteConfig } from '../config';
+---
+
+<footer class="relative bg-slate-900 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Main Footer Content -->
+    <div class="py-16 lg:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <!-- Brand Column -->
+        <div class="lg:col-span-2">
+          <a href="/" class="inline-flex items-center gap-3 group mb-6">
+            <img
+              src="/logo.png"
+              alt={siteConfig.name}
+              width="36"
+              height="36"
+              class="w-9 h-9 object-contain"
+            />
+            <div>
+              <span class="font-aldrich text-base tracking-[0.12em] text-white block leading-tight">
+                NAING MYITT THAR
+              </span>
+              <span class="text-[10px] tracking-[0.18em] text-luxury-gold uppercase block">
+                {siteConfig.tagline}
+              </span>
+            </div>
+          </a>
+          <p class="text-slate-400 text-sm leading-relaxed tracking-wide max-w-md">
+            Dedicated to providing exceptional healthcare services with compassion, 
+            expertise, and advanced medical technology. Your health and well-being 
+            are our utmost priority.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-white mb-5 block">
+            Quick Links
+          </span>
+          <ul class="space-y-3">
+            {
+              siteConfig.navigation.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-slate-400 hover:text-luxury-gold transition-colors duration-300 text-sm tracking-wide"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <span class="font-aldrich text-xs tracking-[0.2em] uppercase text-white mb-5 block">
+            Contact
+          </span>
+          <ul class="space-y-4">
+            <li>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                class="text-slate-400 hover:text-luxury-gold transition-colors duration-300 text-sm tracking-wide block"
+              >
+                {siteConfig.contact.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
+                class="text-slate-400 hover:text-luxury-gold transition-colors duration-300 text-sm tracking-wide block"
+              >
+                {siteConfig.contact.phone}
+              </a>
+            </li>
+            <li>
+              <span class="text-slate-400 text-sm tracking-wide block leading-relaxed">
+                {siteConfig.contact.address}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="py-6 border-t border-slate-800">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Copyright -->
+        <p class="text-slate-500 text-xs tracking-wide">
+          &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        </p>
+
+        <!-- Attribution & Privacy -->
+        <div class="flex items-center gap-4 text-xs tracking-wide">
+          <span class="text-slate-500">
+            Powered by{' '}
+            <a
+              href={siteConfig.footer.poweredBy.andrewGx.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-400 hover:text-luxury-gold transition-colors duration-300"
+            >
+              {siteConfig.footer.poweredBy.andrewGx.name}
+            </a>
+            {' '}and{' '}
+            <a
+              href={siteConfig.footer.poweredBy.gxServices.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-400 hover:text-luxury-gold transition-colors duration-300"
+            >
+              {siteConfig.footer.poweredBy.gxServices.name}
+            </a>
+          </span>
+          <span class="text-slate-700">|</span>
+          <a
+            href={siteConfig.footer.privacyPolicyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-400 hover:text-luxury-gold transition-colors duration-300"
+          >
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

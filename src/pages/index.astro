@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Showcase from '../components/Showcase.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+---
+
+<Layout
+  title="Home"
+  description={siteConfig.description}
+  canonical={siteConfig.baseUrl}
+>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Showcase />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

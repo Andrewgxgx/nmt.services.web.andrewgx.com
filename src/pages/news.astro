@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+
+const allNews = await getCollection('news');
+
+// Sort by date descending (newest first)
+const sortedNews = allNews.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+// Build JSON-LD schema for news articles
+const newsArticleSchemas = sortedNews.map((item) => ({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: item.data.title,
+  description: item.data.excerpt,
+  datePublished: new Date(item.data.date).toISOString(),
+  author: item.data.author
+    ? {
+        '@type': 'Person',
+        name: item.data.author,
+      }
+    : undefined,
+  publisher: {
+    '@type': 'MedicalBusiness',
+    name: siteConfig.name,
+    url: siteConfig.baseUrl,
+  },
+}));
+
+const newsSchemaString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': newsArticleSchemas,
+});
+---
+
+<Layout
+  title="News"
+  description="Latest news, updates, and health articles from Naing Myitt Thar Clinic."
+  canonical={`${siteConfig.baseUrl}/news`}
+  ogType="website"
+  newsSchema={newsSchemaString}
+>
+  <Header />
+  <main>
+    <!-- Page Banner -->
+    <section class="relative pt-32 pb-20 lg:pt-36 lg:pb-24 bg-charcoal overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-charcoal via-ebony to-slate-900">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(201,169,110,0.06)_0%,_transparent_60%)]"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="font-aldrich text-xs tracking-[0.3em] uppercase text-luxury-gold mb-4 block">
+          Stay Updated
+        </span>
+        <h1 class="font-aldrich text-3xl md:text-4xl lg:text-5xl xl:text-6xl tracking-[0.05em] text-white">
+          Latest <span class="text-luxury-gold">News</span>
+        </h1>
+        <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-base lg:text-lg tracking-wide leading-relaxed">
+          Stay informed with the latest updates, health tips, and announcements from our clinic.
+        </p>
+      </div>
+    </section>
+
+    <!-- News Listing -->
+    <section class="py-section lg:py-section-lg bg-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {sortedNews.length > 0 ? (
+          <div class="space-y-12 lg:space-y-16">
+            {sortedNews.map((item) => (
+              <a
+                href={`/news/${item.id}`}
+                class="block group relative bg-white border border-slate-100 hover:border-luxury-gold/20 transition-all duration-500 ease-out overflow-hidden no-underline"
+              >
+                <div class="p-8 lg:p-10">
+                  <time
+                    datetime={new Date(item.data.date).toISOString()}
+                    class="font-aldrich text-xs tracking-[0.15em] uppercase text-luxury-gold mb-3 block"
+                  >
+                    {new Intl.DateTimeFormat('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    }).format(new Date(item.data.date))}
+                  </time>
+                  <h2 class="font-aldrich text-xl md:text-2xl lg:text-3xl tracking-[0.03em] text-slate-900 group-hover:text-luxury-gold transition-colors duration-300 mb-4 leading-tight">
+                    {item.data.title}
+                  </h2>
+                  <p class="text-slate-600 text-base leading-relaxed tracking-wide mb-6">
+                    {item.data.excerpt}
+                  </p>
+                  {item.data.tags && item.data.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-2">
+                      {item.data.tags.map((tag: string) => (
+                        <span class="inline-block font-aldrich text-[10px] tracking-[0.15em] uppercase text-luxury-gold bg-luxury-gold/5 border border-luxury-gold/10 px-3 py-1">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {item.data.author && (
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                      <span class="text-xs tracking-wide text-slate-400">
+                        By <span class="text-slate-600">{item.data.author}</span>
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div class="absolute top-0 left-0 w-0 h-full bg-luxury-gold/5 transition-all duration-500 ease-out group-hover:w-1"></div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-20">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-slate-100 flex items-center justify-center">
+              <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </div>
+            <h2 class="font-aldrich text-xl tracking-[0.05em] text-slate-500 mb-2">
+              No News Articles Yet
+            </h2>
+            <p class="text-slate-400 text-sm tracking-wide">
+              Check back soon for updates and announcements.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
